@@ -1,0 +1,14 @@
+restored@newmachinelinuxg:/etc/systemd/system$ cat /etc/systemd/system/peruanitos.service
+
+[Unit]
+Description=Peruanitos PHP Server
+After=network.target
+
+[Service]
+User=restored
+WorkingDirectory=/home/restored/peruanitos
+ExecStart=/usr/bin/php -S 0.0.0.0:8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
